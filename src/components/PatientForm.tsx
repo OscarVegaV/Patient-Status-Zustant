@@ -23,6 +23,7 @@ export default function PatientForm() {
             noValidate
             onSubmit={handleSubmit(registerPatient)}
         >
+							{/* NAME */}
               <div className="mb-5">
                   <label htmlFor="name" className="text-sm uppercase font-bold">
                       Paciente 
@@ -41,64 +42,112 @@ export default function PatientForm() {
                         })}
                   />
 
-                    {errors.name && 
-                    <Error>
-                        {errors.name?.message?.toString()}
-                    </Error>
-                    }
+									{errors.name && 
+											<Error>
+													{errors.name?.message?.toString()}
+											</Error>
+									}
 
-                    {errors.name && 
-                    <Error>
-                        {errors.maxLength?.message?.toString()}
-                    </Error>
-                    }
               </div>
 
+							{/* CARETAKER */}
               <div className="mb-5">
                 <label htmlFor="caretaker" className="text-sm uppercase font-bold">
                     Propietario 
                 </label>
                 <input  
-                    id="caretaker"
-                    className="w-full p-3  border border-gray-100"  
-                    type="text" 
-                    placeholder="Nombre del Propietario" 
+									id="caretaker"
+									className="w-full p-3  border border-gray-100"  
+									type="text" 
+									placeholder="Nombre del Propietario" 
+									{...register('caretaker', { 
+													required: 'El Propietario es obligatorio',
+													maxLength: { 
+													value: 20, 
+													message: 'máximo 20 caracteres'
+											}
+									})}
                 />
+
+								{errors.caretaker && 
+										<Error>
+												{errors.caretaker?.message?.toString()}
+										</Error>
+								}
+
               </div>
 
-            <div className="mb-5">
-              <label htmlFor="email" className="text-sm uppercase font-bold">
-                  Email 
-              </label>
-              <input  
-                  id="email"
-                  className="w-full p-3  border border-gray-100"  
-                  type="email" 
-                  placeholder="Email de Registro" 
-              />
-            </div>
+							{/* EMAIL */}
+							<div className="mb-5">
+								<label htmlFor="email" className="text-sm uppercase font-bold">
+										Email 
+								</label>
+								<input  
+										id="email"
+										className="w-full p-3  border border-gray-100"  
+										type="email" 
+										placeholder="Email de Registro" 
+										{...register("email", {
+										required: "El Email es Obligatorio",
+										pattern: {
+											value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+											message: 'Email No Válido'
+										}
+									})}
+								/>
 
-            <div className="mb-5">
-                <label htmlFor="date" className="text-sm uppercase font-bold">
-                    Fecha Alta 
-                </label>
-                <input  
-                    id="date"
-                    className="w-full p-3  border border-gray-100"  
-                    type="date" 
-                />
-            </div>
-            
-            <div className="mb-5">
-                <label htmlFor="symptoms" className="text-sm uppercase font-bold">
-                Síntomas 
-                </label>
-                <textarea  
-                    id="symptoms"
-                    className="w-full p-3  border border-gray-100"  
-                    placeholder="Síntomas del paciente" 
+								{errors.email && 
+										<Error>
+												{errors.email?.message?.toString()}
+										</Error>
+								}
+							</div>
+
+							{/* DATE */}
+							<div className="mb-5">
+								<label htmlFor="date" className="text-sm uppercase font-bold">
+										Fecha Alta 
+								</label>
+								<input  
+										id="date"
+										className="w-full p-3  border border-gray-100"  
+										type="date"
+										{...register('date', { 
+												required: 'La fecha es obligatoria',
+											}
+										)}
+
+								/>
+									{errors.date && 
+											<Error>
+													{errors.date?.message?.toString()}
+											</Error>
+									}
+							</div>
+
+							{/* SYMPTOMS */}
+							<div className="mb-5">
+									<label htmlFor="symptoms" className="text-sm uppercase font-bold">
+									Síntomas 
+									</label>
+									<textarea  
+											id="symptoms"
+											className="w-full p-3  border border-gray-100"  
+											placeholder="Síntomas del paciente" 
+											{...register('symptoms', { 
+													required: 'Los síntomas son obligatorios',
+													maxLength: { 
+													value: 300, 
+													message: 'máximo 20 caracteres'
+											}
+									})}
                 ></textarea>
-            </div>
+								{errors.symptoms && 
+										<Error>
+												{errors.symptoms?.message?.toString()}
+										</Error>
+								}
+							</div>
 
             <input
                 type="submit"
