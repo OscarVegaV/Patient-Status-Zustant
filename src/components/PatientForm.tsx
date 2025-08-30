@@ -2,16 +2,42 @@ import { useForm } from "react-hook-form"
 import Error from "./Error"
 import type { DraftPatient } from "../types"
 import { usePatientStore } from "../store/store"
+import { useEffect } from "react"
 
 export default function PatientForm() {
 
 	const addPatient = usePatientStore(state => state.addPatient)
-	
-	const { register, handleSubmit, formState: { errors } }  = useForm<DraftPatient>()
 
+	const activeId = usePatientStore(state => state.activeId)
+	const patients = usePatientStore(state => state.patients)
+	
+	const { register, handleSubmit, setValue, formState: { errors }, reset }  = useForm<DraftPatient>()
+
+	useEffect(() => {
+
+		if(activeId) {
+
+			const activePatient = patients.filter( patient => patient.id === activeId)[0]
+
+			setValue('name', activePatient.name)
+			setValue('caretaker', activePatient.caretaker)
+			setValue('email', activePatient.email)
+			setValue('date', activePatient.date)
+			setValue('age', activePatient.age)
+			setValue('weight', activePatient.weight)
+			setValue('gender', activePatient.gender)
+			setValue('symptoms', activePatient.symptoms)
+			setValue('phone', activePatient.phone || '' )
+			
+		}
+	}, [activeId])
+	
+	
 	const registerPatient = (data: DraftPatient) => {
 			addPatient(data)
+			reset()
 	}
+	
   
   return (
     <div className="md:w-1/2 lg:w-2/5 mx-5">
@@ -81,6 +107,33 @@ export default function PatientForm() {
 
               </div>
 
+							{/* PHONE */}
+							<div className="mb-5">
+								<label htmlFor="phone" className="text-sm uppercase font-bold">
+										Teléfono
+								</label>
+								<input  
+										id="phone"
+										className="w-full p-3  border border-gray-100"  
+										type="tel" 
+										placeholder="Teléfono de Contacto" 
+										{...register("phone", {
+											required: "El Teléfono es Obligatorio",
+											pattern: {
+												value: /^\+?[1-9]\d{1,14}$/,
+												message: 'Teléfono No Válido'
+											}
+									})}
+								/>
+
+								{errors.phone && 
+										<Error>
+												{errors.phone?.message}
+										</Error>
+								}
+							</div>
+
+
 							{/* EMAIL */}
 							<div className="mb-5">
 								<label htmlFor="email" className="text-sm uppercase font-bold">
@@ -129,6 +182,79 @@ export default function PatientForm() {
 									}
 							</div>
 
+							{/* AGE */}
+							<div className="mb-5">
+								<label htmlFor="age" className="text-sm uppercase font-bold">
+										Edad	
+								</label>
+								<input
+											id="age"
+											className="w-full p-3  border border-gray-100"
+											type="number"
+											placeholder="Edad del paciente"
+											{...register('age', { 
+													required: 'La edad es obligatoria',
+													valueAsNumber: true,
+													min: {
+														value: 0,
+														message: 'La edad debe ser mayor a 0'
+													}
+									})}
+                />
+								{errors.age && 
+										<Error>
+												{errors.age?.message}
+										</Error>
+								}
+							</div>
+
+							{/* wEIGHT */	}
+							<div className="mb-5">
+								<label htmlFor="weight" className="text-sm uppercase font-bold">
+										Peso (kg) 
+								</label>
+								<input
+											id="weight"
+											className="w-full p-3  border border-gray-100"
+											type="number"
+											placeholder="Peso del paciente en kg"
+											{...register('weight', { 
+													required: 'El peso es obligatorio',
+													valueAsNumber: true,
+													min: {
+														value: 1,
+														message: 'El peso debe ser mayor a 0'
+													}
+									})}
+                />
+								{errors.weight && 
+										<Error>
+												{errors.weight?.message}
+										</Error>
+								}
+							</div>
+
+
+							{/* gender */	}
+							<div className="mb-5">
+								<label htmlFor="gender" className="text-sm uppercase font-bold">
+										Género 
+								</label>
+								<select id="gender" className="w-full p-3  border border-gray-100" {...register('gender', {
+									required: 'El género es obligatorio'
+								})}>
+									<option value="">-- Seleccione --</option>
+									<option value="Macho">Macho</option>
+									<option value="Hembra">Hembra</option>
+								</select>
+								{errors.gender &&
+									<Error>
+										{errors.gender?.message}
+									</Error>
+								}
+							</div>
+
+
 							{/* SYMPTOMS */}
 							<div className="mb-5">
 									<label htmlFor="symptoms" className="text-sm uppercase font-bold">
@@ -152,6 +278,8 @@ export default function PatientForm() {
 										</Error>
 								}
 							</div>
+
+
 
             <input
                 type="submit"

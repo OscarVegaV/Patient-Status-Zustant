@@ -5,6 +5,10 @@ export type Patient = {
     date: Date
     email: string
     symptoms: string
+    weight: number
+    gender: string
+    age: number
+    phone?: string
     
 }
 
